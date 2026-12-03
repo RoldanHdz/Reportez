@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Reportez.Views.ListaReportesPage"
+             Title="Reportes">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="15" RowSpacing="10">
+
+        <HorizontalStackLayout Grid.Row="0" Spacing="10">
+            <Button Text="Nuevo reporte" Command="{Binding NuevoCommand}" />
+            <Button Text="Estadísticas" Command="{Binding IrEstadisticasCommand}" />
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="10">
+            <Label Text="Filtrar por estado:" VerticalOptions="Center" />
+            <Picker ItemsSource="{Binding Filtros}"
+                    SelectedItem="{Binding FiltroSeleccionado}"
+                    WidthRequest="180" />
+        </HorizontalStackLayout>
+
+        <Label Grid.Row="2" Text="{Binding Mensaje}" TextColor="Red" />
+
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Reportes}"
+                        SelectionMode="Single"
+                        SelectionChanged="Reportes_SelectionChanged">
+
+            <CollectionView.EmptyView>
+                <Label Text="No hay reportes para mostrar." HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="Gray" StrokeThickness="1" StrokeShape="RoundRectangle 8"
+                            Padding="10" Margin="0,5">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="16" />
+                            <Label Text="{Binding Resumen}" />
+                            <Label Text="{Binding PrioridadTexto, StringFormat='Prioridad: {0}'}" />
+                            <Label Text="{Binding FechaCreacion, StringFormat='Creado: {0:dd/MM/yyyy}'}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

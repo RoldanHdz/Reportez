@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Reportez.Views.FormularioReportePage"
+             Title="{Binding TituloPagina}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="8">
+
+            <Label Text="Categoría" FontAttributes="Bold" />
+            <Picker Title="Elige una categoría"
+                    ItemsSource="{Binding Categorias}"
+                    ItemDisplayBinding="{Binding Nombre}"
+                    SelectedItem="{Binding CategoriaSeleccionada}"
+                    IsEnabled="{Binding PuedeElegirCategoria}" />
+
+            <Label Text="Título" FontAttributes="Bold" />
+            <Entry Placeholder="Ej. Bache en la calle Juárez" Text="{Binding Titulo}" />
+
+            <Label Text="Descripción" FontAttributes="Bold" />
+            <Editor Placeholder="Describe el problema" Text="{Binding Descripcion}" HeightRequest="100" />
+
+            <Label Text="Referencia del lugar" FontAttributes="Bold" />
+            <Entry Placeholder="Calle, número o referencia" Text="{Binding Referencia}" />
+
+            <Label Text="{Binding EtiquetaDato}" FontAttributes="Bold" />
+            <Entry Text="{Binding DatoEspecifico}" />
+
+            <Label Text="Colonia" FontAttributes="Bold" />
+            <Picker Title="Elige una colonia"
+                    ItemsSource="{Binding Colonias}"
+                    ItemDisplayBinding="{Binding Nombre}"
+                    SelectedItem="{Binding ColoniaSeleccionada}" />
+
+            <Label Text="Usuario que reporta" FontAttributes="Bold" />
+            <Picker Title="Elige un usuario"
+                    ItemsSource="{Binding Usuarios}"
+                    ItemDisplayBinding="{Binding Nombre}"
+                    SelectedItem="{Binding UsuarioSeleccionado}" />
+            <Entry Placeholder="...o escribe un nombre para registrar un usuario nuevo"
+                   Text="{Binding NombreUsuarioNuevo}" />
+
+            <Label Text="Estado" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding Estados}" SelectedItem="{Binding EstadoSeleccionado}" />
+
+            <Button Text="Guardar" Command="{Binding GuardarCommand}" Margin="0,15,0,0" />
+            <Button Text="Marcar como resuelto" Command="{Binding MarcarResueltoCommand}"
+                    IsVisible="{Binding EsEdicion}" />
+            <Button Text="Eliminar reporte" Command="{Binding EliminarCommand}"
+                    BackgroundColor="Firebrick" TextColor="White"
+                    IsVisible="{Binding EsEdicion}" />
+            <Button Text="Cancelar" Command="{Binding CancelarCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

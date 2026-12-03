@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Reportez.Views.EstadisticasPage"
+             Title="Estadísticas">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto,*" Padding="15" RowSpacing="8">
+
+        <Label Grid.Row="0" Text="{Binding Mensaje}" TextColor="Red" />
+
+        <!-- Exportación con hilos, progreso y cancelación -->
+        <VerticalStackLayout Grid.Row="1" Spacing="6">
+            <Label Text="Exportar reportes a un archivo de texto" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Exportar"
+                        Command="{Binding ExportarCommand}"
+                        IsEnabled="{Binding PuedeExportar}" />
+                <Button Text="Cancelar"
+                        Command="{Binding CancelarExportacionCommand}"
+                        IsVisible="{Binding EstaExportando}"
+                        BackgroundColor="Firebrick" TextColor="White" />
+            </HorizontalStackLayout>
+            <ProgressBar Progress="{Binding Progreso}" />
+            <Label Text="{Binding TextoProgreso}" />
+            <Label Text="{Binding EstadoExportacion}" />
+            <CollectionView ItemsSource="{Binding Registro}" HeightRequest="90">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding .}" FontSize="12" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <!-- JOIN 1 reportes con categoría, colonia y usuario -->
+        <Label Grid.Row="2" Text="Reportes con categoría, colonia y usuario (JOIN 1)" FontAttributes="Bold" />
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Detalles}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="0,4">
+                        <Label Text="{Binding Titulo}" FontAttributes="Bold" />
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="{Binding Categoria}" />
+                            <Label Text="{Binding Colonia}" />
+                            <Label Text="{Binding Reportante}" />
+                            <Label Text="{Binding Estado}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- JOIN 2 cantidad de reportes por colonia y categoría -->
+        <Label Grid.Row="4" Text="Reportes por colonia y categoría (JOIN 2)" FontAttributes="Bold" />
+        <Entry Grid.Row="5" Placeholder="Filtrar por colonia" Text="{Binding FiltroColonia}" />
+        <CollectionView Grid.Row="6" ItemsSource="{Binding Conteos}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout Spacing="12" Padding="0,4">
+                        <Label Text="{Binding Colonia}" FontAttributes="Bold" />
+                        <Label Text="{Binding Categoria}" />
+                        <Label Text="{Binding Total, StringFormat='Total: {0}'}" />
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
